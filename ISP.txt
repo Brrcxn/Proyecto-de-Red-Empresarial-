@@ -1,0 +1,25 @@
+ISP
+
+ena	
+conf
+hostname ISP
+no ip domain-lookup
+#banner motd #ACCESO AUTORIZADO POR BRYAN#
+
+int g0/0
+Description Conectado hacia Server Google
+ip addr 8.8.8.1 255.255.255.248
+no sh
+exit
+
+int g0/0/0
+Description Conectado a R3-DHCP
+ip addr 209.165.200.226 255.255.255.248
+no sh	
+exit
+
+ip route 5.46.0.0 255.255.0.0 209.165.200.225
+
+end
+wr
+
